@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sonu Sourav — AI Engineer, Data Scientist, and Python developer building intelligent systems, analytics products, and automation workflows." />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Sonu Sourav | AI Engineer Portfolio</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: rgba(255,255,255,0.74);
+      --surface-strong: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --line: rgba(15, 23, 42, 0.1);
+      --primary: #0f766e;
+      --primary-2: #2563eb;
+      --chip: rgba(15, 118, 110, 0.1);
+      --shadow: 0 18px 50px rgba(15, 23, 42, 0.10);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --container: 1120px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1020;
+      --surface: rgba(15,23,42,0.72);
+      --surface-strong: #111827;
+      --text: #e5eefc;
+      --muted: #94a3b8;
+      --line: rgba(148, 163, 184, 0.18);
+      --primary: #2dd4bf;
+      --primary-2: #60a5fa;
+      --chip: rgba(45, 212, 191, 0.12);
+      --shadow: 0 18px 50px rgba(2, 6, 23, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(37,99,235,0.12), transparent 28%),
+        radial-gradient(circle at top right, rgba(15,118,110,0.12), transparent 24%),
+        var(--bg);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(var(--container), calc(100% - 2rem)); margin: 0 auto; }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 1rem;
+      background: var(--surface-strong);
+      color: var(--text);
+      padding: 0.8rem 1rem;
+      border-radius: 999px;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 1rem; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: white;
+      box-shadow: var(--shadow);
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    main { overflow: hidden; }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .hero {
+      padding: 5.5rem 0 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+    }
+
+    .hero-copy {
+      padding: clamp(1.5rem, 3vw, 3rem);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 0.5rem;
+      align-items: center;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+    }
+
+    h1, h2, h3 { line-height: 1.1; margin: 0; }
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 5.4rem);
+      letter-spacing: -0.04em;
+      max-width: 10ch;
+    }
+
+    .lead {
+      font-size: clamp(1.02rem, 1.5vw, 1.14rem);
+      color: var(--muted);
+      max-width: 62ch;
+      margin: 1.3rem 0 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      margin-top: 1.7rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.9rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+    }
+    .btn-secondary {
+      background: var(--surface-strong);
+      border-color: var(--line);
+    }
+
+    .hero-panel {
+      padding: 1.4rem;
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+    }
+
+    .stat-grid,
+    .project-grid,
+    .skill-grid,
+    .about-grid,
+    .contact-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .stat-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mini-card,
+    .project,
+    .skill-card,
+    .about-card,
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem;
+    }
+
+    .mini-card span:first-child,
+    .section-tag {
+      color: var(--primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 1.5rem;
+      margin-top: 0.35rem;
+    }
+
+    .section-head {
+      margin-bottom: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      max-width: 70ch;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.9rem, 3vw, 3rem);
+      letter-spacing: -0.03em;
+    }
+
+    .section-head p { color: var(--muted); margin: 0; }
+
+    .about-grid {
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: start;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .timeline-item {
+      padding-left: 1rem;
+      border-left: 2px solid var(--line);
+    }
+
+    .timeline-item strong,
+    .project h3,
+    .contact-card h3,
+    .about-card h3 {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-item span,
+    .meta,
+    .muted {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .project-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .project {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      min-height: 100%;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .badge-row,
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .chip {
+      padding: 0.45rem 0.72rem;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .skill-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .skill-card h3 { margin-bottom: 0.8rem; }
+    .skill-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.65rem;
+      color: var(--muted);
+    }
+
+    .contact-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 1.2rem 0 2.5rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .footer-card {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 1rem 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .project-grid,
+      .skill-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav { align-items: flex-start; }
+      .nav-links { gap: 0.75rem; }
+      .hero { padding-top: 3.5rem; }
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+      section { padding: 3.4rem 0; }
+    }
+
+    @media (max-width: 560px) {
+      .container { width: min(var(--container), calc(100% - 1rem)); }
+      .nav { flex-direction: column; }
+      .nav-links { width: 100%; justify-content: space-between; }
+      .stat-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .btn { width: 100%; }
+      .contact-item,
+      .footer-card { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Sonu Sourav home">
+        <span class="brand-mark">SS</span>
+        <span>Sonu Sourav</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" data-theme-toggle>◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="card hero-copy">
+          <div class="eyebrow">AI Engineer · Data Science · Python Automation</div>
+          <h1>Building practical AI products that solve real problems.</h1>
+          <p class="lead">I’m Sonu Sourav, an AI-focused builder from Hyderabad working on machine learning apps, chatbot systems, analytics workflows, and startup-ready software. My work combines Python development, LLM integration, data science, and product thinking to turn ideas into usable tools.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn btn-secondary" href="#contact">Contact Me</a>
+          </div>
+        </div>
+
+        <aside class="card hero-panel" aria-label="Highlights">
+          <div class="mini-card">
+            <span>Focus</span>
+            <strong>AI + Analytics</strong>
+            <div class="muted">LLMs, ML workflows, automation, and deployment.</div>
+          </div>
+          <div class="stat-grid">
+            <div class="mini-card">
+              <span>Domain</span>
+              <strong>Applied AI</strong>
+              <div class="muted">Chatbots, RAG, and intelligent tools.</div>
+            </div>
+            <div class="mini-card">
+              <span>Stack</span>
+              <strong>Python</strong>
+              <div class="muted">Pandas, NumPy, Streamlit, APIs, ML.</div>
+            </div>
+            <div class="mini-card">
+              <span>Goal</span>
+              <strong>AI Products</strong>
+              <div class="muted">Portfolio, internships, and startup building.</div>
+            </div>
+            <div class="mini-card">
+              <span>Location</span>
+              <strong>Hyderabad</strong>
+              <div class="muted">Telangana, India.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">About</div>
+          <h2>From data science learning to product-minded AI development.</h2>
+          <p>I focus on building useful systems rather than only experiments. That includes AI chat applications, data pipelines, scraping tools, and deployable interfaces that can be demonstrated to recruiters, clients, or startup users.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card card">
+            <h3>Profile</h3>
+            <p class="muted">I’m pursuing an MBA in Data Science and Analytics while strengthening my real-world engineering skills through hands-on projects. My interest areas include large language models, agentic systems, data analysis, automation, and AI product development.</p>
+            <div class="timeline">
+              <div class="timeline-item">
+                <strong>AI and ML project development</strong>
+                <span>Chatbots, automation flows, data tools, and app deployment.</span>
+              </div>
+              <div class="timeline-item">
+                <strong>Startup direction</strong>
+                <span>Exploring product ideas and AI services through practical implementation.</span>
+              </div>
+              <div class="timeline-item">
+                <strong>Continuous learning</strong>
+                <span>Focused on modern LLM workflows, analytics, and production-ready coding.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-card card">
+            <h3>Currently working on</h3>
+            <div class="chip-row">
+              <span class="chip">LLM apps</span>
+              <span class="chip">Streamlit tools</span>
+              <span class="chip">Data scraping</span>
+              <span class="chip">Portfolio projects</span>
+              <span class="chip">Agentic AI</span>
+              <span class="chip">RAG systems</span>
+            </div>
+            <p class="muted" style="margin-top: 1rem;">This site is designed as a clean single-file portfolio for GitHub Pages, making it simple to publish, edit, and extend as your work grows.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">Projects</div>
+          <h2>Selected work that shows engineering, experimentation, and business intent.</h2>
+          <p>Replace these cards with your real repositories, live demos, and measurable outcomes. Keep each project focused on the problem, your approach, and the result.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project card">
+            <div class="project-top">
+              <div>
+                <h3>AI Chatbot System</h3>
+                <div class="meta">LLM integration · LangChain · API workflows</div>
+              </div>
+              <span class="chip">Featured</span>
+            </div>
+            <p class="muted">Built a conversational application that can answer questions, process prompts, and support practical user tasks. Suitable for showcasing prompt design, API integration, and interface thinking.</p>
+            <div class="badge-row">
+              <span class="chip">Python</span>
+              <span class="chip">LLM</span>
+              <span class="chip">LangChain</span>
+            </div>
+            <a class="btn btn-secondary" href="#contact">Add GitHub / Demo Link</a>
+          </article>
+
+          <article class="project card">
+            <div class="project-top">
+              <div>
+                <h3>Multi-page Web Scraper</h3>
+                <div class="meta">Automation · Crawling · Data extraction</div>
+              </div>
+              <span class="chip">Automation</span>
+            </div>
+            <p class="muted">Created a scraping workflow that collects structured data across multiple URLs and pages. A strong portfolio item for showing logic design, robustness, and data handling.</p>
+            <div class="badge-row">
+              <span class="chip">Python</span>
+              <span class="chip">Scraping</span>
+              <span class="chip">Data</span>
+            </div>
+            <a class="btn btn-secondary" href="#contact">Add GitHub / Demo Link</a>
+          </article>
+
+          <article class="project card">
+            <div class="project-top">
+              <div>
+                <h3>Analytics Dashboard App</h3>
+                <div class="meta">Data science · Visualization · Streamlit</div>
+              </div>
+              <span class="chip">Data App</span>
+            </div>
+            <p class="muted">Built an interactive app for cleaning data, generating insights, and presenting visual summaries. Useful for highlighting business thinking along with analysis skills.</p>
+            <div class="badge-row">
+              <span class="chip">Pandas</span>
+              <span class="chip">Streamlit</span>
+              <span class="chip">Visualization</span>
+            </div>
+            <a class="btn btn-secondary" href="#contact">Add GitHub / Demo Link</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">Skills</div>
+          <h2>Tools and capabilities for AI, analytics, and deployment.</h2>
+          <p>Use this section to match recruiter searches and make your profile easier to scan in under a minute.</p>
+        </div>
+
+        <div class="skill-grid">
+          <div class="skill-card card">
+            <h3>Programming</h3>
+            <ul>
+              <li>Python</li>
+              <li>Object-oriented programming</li>
+              <li>Problem solving and debugging</li>
+            </ul>
+          </div>
+          <div class="skill-card card">
+            <h3>AI and ML</h3>
+            <ul>
+              <li>Machine learning workflows</li>
+              <li>LLM integration</li>
+              <li>Prompt engineering and RAG basics</li>
+            </ul>
+          </div>
+          <div class="skill-card card">
+            <h3>Data</h3>
+            <ul>
+              <li>Pandas and NumPy</li>
+              <li>Data cleaning and analysis</li>
+              <li>Visualization and reporting</li>
+            </ul>
+          </div>
+          <div class="skill-card card">
+            <h3>Deployment</h3>
+            <ul>
+              <li>Git and GitHub</li>
+              <li>Streamlit and web app deployment</li>
+              <li>APIs, cloud tools, and integration</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="card contact-card">
+          <div class="section-tag">Contact</div>
+          <h2 style="margin-top: 0.55rem;">Let’s build something useful.</h2>
+          <p class="muted">This section is intentionally simple so you can replace placeholder links with your real email, GitHub profile, LinkedIn, resume, or project demo URLs.</p>
+          <div class="contact-list">
+            <div class="contact-item"><span>Email</span><strong>your-email@example.com</strong></div>
+            <div class="contact-item"><span>GitHub</span><strong>github.com/yourusername</strong></div>
+            <div class="contact-item"><span>LinkedIn</span><strong>linkedin.com/in/yourprofile</strong></div>
+            <div class="contact-item"><span>Location</span><strong>Hyderabad, Telangana, India</strong></div>
+          </div>
+        </div>
+
+        <div class="card contact-card">
+          <h3>How to use this file</h3>
+          <p class="muted">Upload this file as <strong>index.html</strong> to your GitHub Pages repository. Then edit only the text, links, and project cards to personalize it.</p>
+          <div class="chip-row" style="margin-top: 1rem;">
+            <span class="chip">Single file</span>
+            <span class="chip">Responsive</span>
+            <span class="chip">Dark mode</span>
+            <span class="chip">GitHub Pages ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-card">
+        <span>© 2026 Sonu Sourav. Built for GitHub Pages.</span>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const button = document.querySelector('[data-theme-toggle]');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      let theme = prefersDark ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+      const sync = () => {
+        button.textContent = theme === 'dark' ? '☀' : '◐';
+        button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      };
+      sync();
+      button.addEventListener('click', function () {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', theme);
+        sync();
+      });
+    })();
+  </script>
+</body>
+</html>
